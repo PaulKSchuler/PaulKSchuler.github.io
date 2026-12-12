@@ -18,6 +18,7 @@
 	--photography: #e07a5f;
 	--cv: #5fa8d3;
 	--contact: #c0587e;
+	--wall: #a695ee;
 	--accent: var(--research);
 
 	--serif: "Fraunces", "Iowan Old Style", "Palatino", Georgia, serif;
@@ -31,6 +32,7 @@
 [data-section="research"]    { --accent: var(--research); }
 [data-section="interests"]   { --accent: var(--interests); }
 [data-section="photography"] { --accent: var(--photography); }
+[data-section="wall"]        { --accent: var(--wall); }
 [data-section="home"]        { --accent: var(--ink); }
 
 * { box-sizing: border-box; }
@@ -461,3 +463,60 @@ main { position: relative; z-index: 1; }
 .venue-list li { padding: 0.35rem 0; border-top: 1px solid var(--line); }
 .venue-list-head { border-top: 0 !important; color: var(--interests); font-family: var(--serif); font-size: 1.15rem; }
 .venue-date { color: var(--ink-soft); display: inline-block; min-width: 11rem; }
+
+/* ---------- Wall of appreciation ---------- */
+.wall-mode {
+	margin: 1.5rem 0 0; padding: 0.7rem 1rem; border: 1px dashed var(--accent);
+	border-radius: 6px; color: var(--ink-soft); font-size: 0.95rem;
+}
+.wall-stage { position: relative; }
+.wall-map {
+	border: 1px solid var(--line); border-radius: 8px; background: var(--bg-raised);
+	padding: 0.5rem; overflow: hidden;
+}
+.wall-svg { display: block; width: 100%; height: auto; }
+.wall-country {
+	fill: var(--ink); fill-opacity: 0.07; stroke: var(--bg); stroke-width: 0.5;
+	transition: fill-opacity 0.15s ease, fill 0.15s ease; cursor: pointer;
+}
+.wall-country.inert { cursor: default; }
+.wall-country:hover { fill-opacity: 0.2; }
+.wall-country.has { fill: var(--accent); }
+.wall-country.has:hover { filter: brightness(1.2); }
+.wall-country.selected { stroke: var(--ink); stroke-width: 1.4; }
+#wall-tip { white-space: nowrap; }
+
+.wall-browse {
+	display: grid; gap: 1.5rem; margin-top: 1.25rem;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
+	align-items: start;
+}
+@media (max-width: 40rem) { .wall-browse { grid-template-columns: 1fr; } .wall-jump { order: -1; } }
+.wall-panel h3 { margin-bottom: 0.6rem; }
+.wall-panel .button { margin-top: 1rem; }
+
+.wall-jump label, .wall-form label { display: block; font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0.35rem; }
+.wall-form select, .wall-form textarea, .wall-form input, .wall-jump select {
+	width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
+	background: var(--bg-raised); border: 1px solid var(--line); border-radius: 6px;
+	padding: 0.6rem 0.75rem;
+}
+.wall-form select:focus, .wall-form textarea:focus, .wall-jump select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent); }
+.wall-form textarea { resize: vertical; min-height: 5.5rem; }
+.wall-form { max-width: 40rem; margin-top: 1.25rem; }
+.wall-chars { text-align: right; margin: 0.25rem 0 1rem; }
+.wall-fields { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; margin-bottom: 1.25rem; }
+@media (max-width: 40rem) { .wall-fields { grid-template-columns: 1fr; } }
+.wall-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.wall-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.wall-actions .button { cursor: pointer; }
+.wall-actions .button:disabled { opacity: 0.5; cursor: wait; }
+.wall-status { margin: 0; font-size: 0.95rem; }
+.wall-status.ok { color: var(--research); }
+.wall-status.bad { color: var(--photography); }
+
+.wall-entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+.wall-entry { border-left: 2px solid var(--accent); padding: 0.1rem 0 0.1rem 0.9rem; }
+.wall-text { font-family: var(--serif); font-size: 1.15rem; line-height: 1.35; margin: 0 0 0.2rem; }
+.wall-meta { font-size: 0.82rem; color: var(--ink-faint); margin: 0; }
+.wall-latest { max-width: 44rem; }
